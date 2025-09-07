@@ -1,0 +1,117 @@
+<style>
+/* Hover Dropdown */
+.navbar .dropdown:hover .dropdown-menu {
+  display: block;
+  animation: fadeInDown 0.3s ease-in-out;
+}
+
+@keyframes fadeInDown {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Submenu (dropdown dentro dropdown) */
+.dropdown-submenu {
+  position: relative;
+}
+
+.dropdown-submenu > .dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-left: 0.1rem;
+  margin-right: 0.1rem;
+  display: none;
+}
+
+.dropdown-submenu:hover > .dropdown-menu {
+  display: block;
+}
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top" style="background-color: #a29bfe; transition: all 0.3s ease;">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'home' %}" style="font-size: 1.6rem;">
+      {% if contatti_brand.logo %}
+        <img src="{{ contatti_brand.logo.url }}" alt="{{ contatti_brand.nome }}" style="height: 40px; object-fit: contain;">
+      {% endif %}
+      {{ contatti_brand.nome }}
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'home' %}"><i class="fas fa-home me-1"></i> Home</a>
+        </li>
+
+        <!-- Categorie dinamiche -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" id="menuCategorie" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-th-large me-1"></i> Categorie
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{% url 'categorie' %}">Tutte le Categorie</a></li>
+            {% for categoria in categorie_menu %}
+              <li>
+                <a class="dropdown-item" href="{% url 'sottocategorie' categoria.slug %}">
+                  {{ categoria.nome }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </li>
+
+        <!-- Contatti -->
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'contatti' %}"><i class="fas fa-envelope me-1"></i> Contatti</a>
+        </li>
+
+        <!-- Area Utente -->
+        {% if user.is_authenticated %}
+          {% if user.is_staff or user.is_superuser %}
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'admin-dashboard' %}"><i class="fas fa-user-shield me-1"></i> Admin</a>
+            </li>
+          {% else %}
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'dashboard' %}"><i class="fas fa-user me-1"></i> Account</a>
+            </li>
+          {% endif %}
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'logout' %}">
+              <i class="fas fa-sign-out-alt me-1 text-danger"></i> Esci
+            </a>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'login' %}"><i class="fas fa-sign-in-alt me-1"></i> Accedi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'register' %}"><i class="fas fa-user-plus me-1"></i> Registrati</a>
+          </li>
+        {% endif %}
+
+        <!-- Carrello -->
+        <li class="nav-item position-relative">
+          <a class="nav-link text-white" href="{% url 'carrello' %}">
+            <i class="fas fa-shopping-cart fs-5"></i>
+            {% if carrello_totale_elementi > 0 %}
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                {{ carrello_totale_elementi }}
+              </span>
+            {% endif %}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

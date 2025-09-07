@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ categoria.nome }} - Sottocategorie{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Sottocategorie di {{ categoria.nome }}</h2>
+    <div class="row g-4">
+      {% for sotto in sottocategorie %}
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'prodotti_sottocategoria' sotto.slug %}" class="text-decoration-none">
+          <div class="card shadow h-100 border-0 hover-zoom">
+            <img src="{{ sotto.immagine.url }}" class="card-img-top" alt="{{ sotto.nome }}">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">{{ sotto.nome }}</h5>
+              <p class="card-text text-muted small">{{ sotto.descrizione|truncatechars:120 }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="mt-5">
+      <a href="{% url 'categorie' %}" class="btn btn-outline-primary">← Torna alle Categorie</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

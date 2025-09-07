@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Categorie - Samadafilati{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-white">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Scopri le nostre Categorie</h2>
+    <div class="row g-4">
+      {% for categoria in categorie %}
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'sottocategorie' categoria.slug %}" class="text-decoration-none">
+          <div class="card shadow-lg border-0 h-100 hover-zoom">
+            <img src="{{ categoria.immagine.url }}" class="card-img-top" alt="{{ categoria.nome }}">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">{{ categoria.nome }}</h5>
+              <p class="card-text text-muted small">{{ categoria.descrizione|truncatechars:120 }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

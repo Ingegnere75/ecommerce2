@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Samadafilati{% endblock %}
+
+{% block content %}
+
+<!-- 🌟 HERO MODERNO CON SFONDO E CTA -->
+<section class="position-relative text-white d-flex align-items-center justify-content-center" style="min-height: 80vh; background: linear-gradient(120deg, #6c5ce7, #a29bfe); overflow: hidden;">
+  <div class="container text-center animate__animated animate__fadeInDown">
+    <h1 class="display-4 fw-bold">Scopri il mondo Samadafilati</h1>
+    <p class="lead mt-3">Filati artigianali, creatività infinita e stile senza tempo.</p>
+    <a href="{% url 'tutti_prodotti' %}" class="btn btn-light btn-lg mt-4 px-4">Esplora il catalogo</a>
+
+  </div>
+</section>
+
+<!-- 🔹 SEPARATORE -->
+<div class="wave-separator bg-white"></div>
+
+<!-- ✨ VETRINA CARD CON EFFETTI -->
+<section class="bg-white py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4">Collezione in evidenza</h2>
+    <div class="row g-4">
+      {% for card in cards %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card shadow border-0 hover-zoom h-100">
+          <img src="{{ card.immagine.url }}" class="card-img-top" alt="{{ card.titolo }}">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ card.titolo }}</h5>
+            <p class="card-text text-muted">{{ card.descrizione }}</p>
+            <a href="{{ card.get_link }}" class="btn btn-outline-primary">Scopri</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 🔹 SEPARATORE -->
+<div class="wave-separator reverse bg-light"></div>
+
+<!-- 🎬 VIDEO O IMMAGINE CON TESTO -->
+{% for elemento in elementi_dinamici %}
+  {% if elemento.tipo == "video" %}
+  <section class="py-5 bg-dark text-white text-center">
+    <div class="container">
+      <video class="w-100 rounded shadow-lg" controls>
+        <source src="{{ elemento.video.url }}" type="video/mp4">
+      </video>
+      {% if elemento.titolo %}
+        <h5 class="mt-4">{{ elemento.titolo }}</h5>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}
+
+<!-- 🔹 SEPARATORE -->
+<div class="wave-separator bg-white"></div>
+
+<!-- 📣 BANNER FINALE DINAMICO -->
+{% if banner %}
+<section class="text-white text-center d-flex align-items-center justify-content-center" style="background-image: url('{{ banner.immagine_sfondo.url }}'); background-size: cover; background-position: center; height: 400px;">
+  <div class="bg-dark bg-opacity-50 p-4 rounded">
+    <h2 class="fw-bold">{{ banner.titolo }}</h2>
+    <p>{{ banner.sottotitolo }}</p>
+    <a href="{% url 'blog-home' %}" class="btn btn-outline-light">{{ banner.testo_bottone }}</a>
+  </div>
+</section>
+{% endif %}
+
+<!-- 🔻 SCRIPT & STILI AGGIUNTIVI -->
+<style>
+.hover-zoom img {
+  transition: transform 0.5s ease;
+}
+.hover-zoom:hover img {
+  transform: scale(1.05);
+}
+.wave-separator {
+  height: 80px;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 320' ...") no-repeat;
+  background-size: cover;
+}
+.wave-separator.reverse {
+  transform: rotate(180deg);
+}
+</style>
+
+{% endblock %}

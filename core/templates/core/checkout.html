@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Samadafilati Checkout{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- 🔙 Torna indietro -->
+  <div class="mb-4 text-start">
+    <a href="{{ request.META.HTTP_REFERER|default:'/' }}" class="btn btn-outline-primary rounded-pill shadow-sm d-inline-flex align-items-center px-4 py-2">
+      <i class="fas fa-arrow-left me-2"></i> Torna alla pagina precedente
+    </a>
+  </div>
+
+  <!-- 🧾 Titolo -->
+  <h2 class="text-center fw-bold text-primary display-5 mb-5 animate__animated animate__fadeInDown">
+    💳 Checkout
+  </h2>
+
+  <!-- FORM CHECKOUT -->
+  <div class="card bg-light border-0 shadow-lg rounded-4 p-5">
+    <form method="POST">
+      {% csrf_token %}
+      <div class="row">
+        <!-- 📄 Fatturazione -->
+        <div class="col-md-6 mb-4">
+          <h5 class="text-primary fw-bold mb-3">🏠 Dati di Fatturazione</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input type="text" class="form-control" name="nome" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Cognome</label>
+            <input type="text" class="form-control" name="cognome" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Indirizzo</label>
+            <input type="text" class="form-control" name="indirizzo" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Civico</label>
+            <input type="text" class="form-control" name="civico" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">CAP</label>
+            <input type="text" class="form-control" name="cap" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Città</label>
+            <input type="text" class="form-control" name="citta" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Provincia</label>
+            <input type="text" class="form-control" name="provincia" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Telefono</label>
+            <input type="text" class="form-control" name="telefono" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Codice Fiscale</label>
+            <input type="text" class="form-control" name="codice_fiscale" required>
+          </div>
+
+          <!-- 📦 Checkbox spedizione diversa -->
+          <div class="form-check my-4">
+            <input class="form-check-input" type="checkbox" name="fatturazioneDiversa" id="spedizioneDiversaCheck">
+            <label class="form-check-label fw-semibold" for="spedizioneDiversaCheck">
+              I dati di spedizione sono diversi da quelli di fatturazione
+            </label>
+          </div>
+        </div>
+
+        <!-- 📦 Spedizione -->
+        <div class="col-md-6" id="datiSpedizioneDiv" style="display: none;">
+          <h5 class="text-primary fw-bold mb-3">📦 Dati di Spedizione</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input type="text" class="form-control" name="nome_spedizione">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Cognome</label>
+            <input type="text" class="form-control" name="cognome_spedizione">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Indirizzo</label>
+            <input type="text" class="form-control" name="indirizzo_spedizione">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Civico</label>
+            <input type="text" class="form-control" name="civico_spedizione">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">CAP</label>
+            <input type="text" class="form-control" name="cap_spedizione">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Città</label>
+            <input type="text" class="form-control" name="citta_spedizione">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Provincia</label>
+            <input type="text" class="form-control" name="provincia_spedizione">
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔘 Pulsante continua -->
+      <div class="mt-4 d-flex justify-content-end">
+        <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm px-5">
+          Continua al Riepilogo
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 🔁 Script dinamico -->
+<script>
+  document.getElementById('spedizioneDiversaCheck').addEventListener('change', function () {
+    const spedizioneDiv = document.getElementById('datiSpedizioneDiv');
+    spedizioneDiv.style.display = this.checked ? 'block' : 'none';
+  });
+</script>
+{% endblock %}

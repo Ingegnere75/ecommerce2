@@ -1,0 +1,77 @@
+<footer class="footer text-white py-5 position-relative"
+        style="background-color: #a29bfe; padding: 4rem 3rem 2rem;">
+  <div class="container-fluid animate__animated animate__fadeInUp">
+    <div class="row gy-5">
+
+      <!-- Brand & Descrizione -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="fw-bold text-uppercase">Samadafilati</h5>
+        <p class="small">Creatività, qualità e passione in ogni filo. Scopri il nostro mondo fatto a mano.</p>
+        <div class="d-flex gap-3 mt-3">
+          {% if brand.facebook %}
+            <a href="{{ brand.facebook }}" class="text-white fs-5"><i class="fab fa-facebook-f"></i></a>
+          {% endif %}
+          {% if brand.instagram %}
+            <a href="{{ brand.instagram }}" class="text-white fs-5"><i class="fab fa-instagram"></i></a>
+          {% endif %}
+          {% if brand.youtube %}
+            <a href="{{ brand.youtube }}" class="text-white fs-5"><i class="fab fa-youtube"></i></a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Informazioni -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-uppercase mb-3">Informazioni</h6>
+        <ul class="list-unstyled small">
+          <li><a href="{% url 'pagina_dinamica' slug='chi_siamo' %}" class="text-white-50 text-decoration-none">Chi Siamo</a></li>
+          <li><a href="{% url 'pagina_dinamica' slug='sostenibilita' %}" class="text-white-50 text-decoration-none">Sostenibilità</a></li>
+          <li><a href="{% url 'contatti' %}" class="text-white-50 text-decoration-none">Contatti</a></li>
+        </ul>
+      </div>
+
+      <!-- Assistenza -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-uppercase mb-3">Assistenza</h6>
+        <ul class="list-unstyled small">
+          <li><a href="{% url 'pagina_dinamica' slug='faq' %}" class="text-white-50 text-decoration-none">FAQ</a></li>
+          <li><a href="{% url 'pagina_dinamica' slug='spedizione' %}" class="text-white-50 text-decoration-none">Spedizione</a></li>
+          <li><a href="{% url 'pagina_dinamica' slug='resi' %}" class="text-white-50 text-decoration-none">Resi</a></li>
+          <li><a href="{% url 'pagina_dinamica' slug='termini_condizioni' %}" class="text-white-50 text-decoration-none">Termini e Condizioni</a></li>
+        </ul>
+      </div>
+
+      <!-- Contatti -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-uppercase mb-3">Contatti</h6>
+        <ul class="list-unstyled small">
+          <li><i class="fas fa-map-marker-alt me-2"></i> {{ contatti_brand.indirizzo }}</li>
+          <li><i class="fas fa-city me-2"></i> {{ contatti_brand.cap_citta }}</li>
+          <li><i class="fas fa-envelope me-2"></i>
+            <a href="mailto:{{ contatti_brand.email }}" class="text-white-50 text-decoration-none">{{ contatti_brand.email }}</a>
+          </li>
+          <li><i class="fas fa-phone me-2"></i>
+            <a href="tel:{{ contatti_brand.telefono }}" class="text-white-50 text-decoration-none">{{ contatti_brand.telefono }}</a>
+          </li>
+          <li><i class="fas fa-id-card me-2"></i> P.IVA: {{ contatti_brand.partita_iva }}</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="my-4 border-light">
+
+    <!-- Newsletter -->
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="mb-0 small">&copy; 2025 <strong>Samadafilati</strong>. Tutti i diritti riservati.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <form class="d-flex gap-2 justify-content-md-end">
+          <input type="email" class="form-control form-control-sm rounded-pill shadow-sm w-auto" placeholder="La tua email">
+          <button type="submit" class="btn btn-sm btn-light rounded-pill px-3">Iscriviti</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</footer>

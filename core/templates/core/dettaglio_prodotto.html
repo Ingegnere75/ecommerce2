@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ prodotto.nome }} - Dettaglio{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-white">
+  <div class="container">
+    <!-- 🔙 Torna -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <a href="{{ request.META.HTTP_REFERER|default:'/' }}" class="btn btn-outline-primary rounded-pill">
+        <i class="fas fa-arrow-left me-1"></i> Torna indietro
+      </a>
+
+      <!-- ❤️ Wishlist -->
+      {% if user.is_authenticated %}
+        <button id="wishlist-btn" class="wishlist-btn {% if prodotto in user.wishlist_items.all %}active{% endif %}" onclick="toggleWishlist({{ prodotto.id }})">
+          <i id="heart-icon" class="fas fa-heart"></i>
+        </button>
+      {% else %}
+        <button class="wishlist-btn" onclick="alert('Effettua il login per usare la wishlist');">
+          <i class="fas fa-heart text-secondary"></i>
+        </button>
+      {% endif %}
+    </div>
+
+    <!-- 📦 Prodotto -->
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <img src="{{ prodotto.immagine.url }}" class="img-fluid rounded shadow hover-zoom" alt="{{ prodotto.nome }}" style="height: {{ prodotto.altezza }}px;">
+      </div>
+
+      <div class="col-lg-6">
+        <h2 class="fw-bold">{{ prodotto.nome }}</h2>
+
+        <!-- 💰 Prezzo -->
+        <div class="border rounded p-3 shadow-sm my-3 text-center">
+          {% if prodotto.prezzo_scontato and prodotto.prezzo_scontato < prodotto.prezzo %}
+            <div class="text-muted text-decoration-line-through">€ {{ prodotto.prezzo|floatformat:2 }}</div>
+            <div class="fs-3 fw-bold text-success">€ {{ prodotto.prezzo_scontato|floatformat:2 }}</div>
+          {% else %}
+            <div class="fs-3 fw-bold">€ {{ prodotto.prezzo|floatformat:2 }}</div>
+          {% endif %}
+        </div>
+
+        <!-- 🎯 Badge sconto -->
+        {% if prodotto.sottocategoria and prodotto.sottocategoria.is_sconto %}
+          <span class="badge bg-success">Sconto {{ prodotto.sottocategoria.percentuale_sconto }}%</span>
+        {% elif prodotto.categoria and prodotto.categoria.is_sconto %}
+          <span class="badge bg-success">Sconto {{ prodotto.categoria.percentuale_sconto }}%</span>
+        {% endif %}
+
+        <!-- 📑 Info -->
+        <p class="mt-3 text-muted">{{ prodotto.descrizione }}</p>
+        <ul class="list-unstyled">
+          <li><strong>Codice:</strong> {{ prodotto.codice_prodotto }}</li>
+          <li><strong>Magazzino:</strong> {{ prodotto.codice_magazzino }}</li>
+          <li><strong>Disponibilità:</strong> {{ prodotto.disponibilita }}</li>
+        </ul>
+
+        <!-- 🎨 Colorazioni -->
+        {% if colori %}
+          <p class="fw-bold mb-2">Colorazioni:</p>
+          <div class="d-flex gap-2 flex-wrap mb-3">
+            {% for colore in colori %}
+              <span class="rounded-circle border" style="background-color: {{ colore }}; width: 30px; height: 30px;"></span>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- 📐 Taglia e Misura -->
+        <div class="row">
+          {% if prodotto.taglia %}
+            <div class="col-md-6 mb-2"><strong>Taglia:</strong> {{ prodotto.get_taglia_display }}</div>
+          {% endif %}
+          {% if prodotto.misura %}
+            <div class="col-md-6 mb-2"><strong>Misura:</strong> {{ prodotto.get_misura_display }}</div>
+          {% endif %}
+        </div>
+
+        <!-- 🛒 Aggiungi al carrello -->
+        <form method="post" action="{% url 'aggiungi_al_carrello' prodotto.pk %}">
+          {% csrf_token %}
+          <div class="input-group mt-4" style="max-width: 200px;">
+            <input type="number" name="quantita" class="form-control shadow-sm border-success" min="1" max="{{ prodotto.disponibilita }}" value="1" required>
+            <button type="submit" class="btn btn-success">
+              <i class="fas fa-cart-plus me-1"></i> Aggiungi
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 📸 Media Extra -->
+    {% if immagini_extra or video_extra or testo_aggiuntivo or documento %}
+    <hr class="my-5">
+    <h4 class="fw-bold text-center mb-4">Contenuti aggiuntivi</h4>
+    <div class="row g-4">
+      {% for img in immagini_extra %}
+      <div class="col-md-4">
+        <img src="{{ img.src }}" alt="img" class="img-fluid rounded shadow hover-zoom" style="height: {{ img.alt }}px; width: {{ img.lar }}px;">
+      </div>
+      {% endfor %}
+
+      {% for vid in video_extra %}
+      <div class="col-md-6">
+        <video controls class="w-100 rounded shadow" style="height: {{ vid.alt }}px;">
+          <source src="{{ vid.src }}">
+        </video>
+      </div>
+      {% endfor %}
+
+      {% for desc in immagini_extra %}
+        {% if desc.descrizione %}
+        <div class="col-md-6">
+          <div class="p-3 bg-light border rounded shadow-sm" style="height: {{ desc.altezza_descrizione }}px; width: {{ desc.larghezza_descrizione }}px;">
+            {{ desc.descrizione }}
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+
+      {% if testo_aggiuntivo %}
+      <div class="col-12">
+        <div class="p-4 bg-light border shadow-sm rounded">
+          <strong>Informazioni aggiuntive:</strong><br>
+          {{ testo_aggiuntivo }}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if documento %}
+      <div class="col-12 text-center">
+        <a href="{{ documento.url }}" class="btn btn-outline-success rounded-pill shadow-sm" download>
+          📄 Scarica documento allegato
+        </a>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ❤️ Wishlist Script -->
+<script>
+  function toggleWishlist(productId) {
+    fetch("{% url 'toggle_wishlist' 0 %}".replace("0", productId), {
+      method: 'POST',
+      headers: {
+        'X-CSRFToken': '{{ csrf_token }}',
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(res => res.json())
+    .then(data => {
+      const btn = document.getElementById("wishlist-btn");
+      const icon = document.getElementById("heart-icon");
+      if (data.added) {
+        btn.classList.add("active");
+        icon.classList.add("text-danger");
+      } else {
+        btn.classList.remove("active");
+        icon.classList.remove("text-danger");
+      }
+    })
+    .catch(error => console.error("Errore AJAX:", error));
+  }
+</script>
+
+<style>
+.hover-zoom {
+  transition: transform 0.4s ease;
+}
+.hover-zoom:hover {
+  transform: scale(1.05);
+}
+.wishlist-btn {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: #28a745;
+}
+.wishlist-btn.active {
+  color: red;
+}
+</style>
+{% endblock %}
